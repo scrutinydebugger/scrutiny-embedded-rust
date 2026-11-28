@@ -33,9 +33,8 @@ Bare-metal application with a serial port. `serial_read_byte()`, `serial_write()
 ```rust
 use scrutiny_embedded_rust::config::Config;
 use scrutiny_embedded_rust::main_handler::MainHandler;
-use static_cell::ConstStaticCell;
+use static_cell::ConstStaticCell;   // For static buffers without "unsafe"
 
-// Static buffers, the Rust way
 static RX_BUF: ConstStaticCell<[u8; 128]> = ConstStaticCell::new([0; 128]);
 static TX_BUF: ConstStaticCell<[u8; 256]> = ConstStaticCell::new([0; 256]);
 
@@ -44,10 +43,9 @@ fn main() -> ! {
     // The communication buffers are the only mandatory configuration.
     let mut config = Config::new();
     config.set_buffers(RX_BUF.take(), TX_BUF.take());   // Panic if taken twice.
-    config.max_bitrate = 115_200; // Optional
+    config.max_bitrate = 100000; // Optional
     config.display_name = "MyBoard"; // Optional
 
-    // The handler must not move after its first process() call.
     let Some(mut scrutiny) = MainHandler::new(config) else {
         loop {}
     };
@@ -90,8 +88,14 @@ fn configure(config: &mut Config) {
     config.set_datalogger_buffer(DL_BUF.take(), None);
 }
 
-// In the 1kHz task:        FAST.process();
-// In the background task:  SLOW.process_with_time(timestep_100ns);
+// Interrupt declaration is target specific (e.g. #[interrupt]).
+fn timer_1khz_isr() {
+    FAST.process();
+}
+
+fn background_task(timestep_100ns: u32) {
+    SLOW.process_with_time(timestep_100ns);
+}
 ```
 
 ## Build-time configuration

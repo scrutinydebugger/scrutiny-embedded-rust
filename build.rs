@@ -15,7 +15,7 @@ fn main() {
     let rx_timeout = read_u32("SCRUTINY_COMM_RX_TIMEOUT_US", 50_000);
     let hb_timeout = read_u32("SCRUTINY_COMM_HEARTBEAT_TIMEOUT_US", 5_000_000);
     let max_process_time = read_u32("SCRUTINY_REQUEST_MAX_PROCESS_TIME_US", 100_000);
-    let max_signal = read_u32("SCRUTINY_DATALOGGING_MAX_SIGNAL", 32);
+    let max_signal = read_u32("SCRUTINY_DATALOGGING_MAX_SIGNAL", 16);
     let proto_major = read_u32("SCRUTINY_PROTOCOL_VERSION_MAJOR", 1);
     let proto_minor = read_u32("SCRUTINY_PROTOCOL_VERSION_MINOR", 0);
     let dl_encoding = read_datalogging_encoding("SCRUTINY_DATALOGGING_ENCODING", 0);

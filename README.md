@@ -107,7 +107,7 @@ Set as environment variables when building.
 | `SCRUTINY_COMM_RX_TIMEOUT_US`          | `50000`     |
 | `SCRUTINY_COMM_HEARTBEAT_TIMEOUT_US`   | `5000000`   |
 | `SCRUTINY_REQUEST_MAX_PROCESS_TIME_US` | `100000`    |
-| `SCRUTINY_DATALOGGING_MAX_SIGNAL`      | `32`        |
+| `SCRUTINY_DATALOGGING_MAX_SIGNAL`      | `16`        |
 | `SCRUTINY_DATALOGGING_ENCODING`        | `raw`       |
 
 ## Development
